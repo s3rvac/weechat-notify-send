@@ -63,137 +63,102 @@ SCRIPT_CHARSET = ''
 
 # Script options.
 OPTIONS = {
-    'notify_on_highlights': (
-        'on',
-        'Send notifications on highlights.'
-    ),
-    'notify_on_privmsgs': (
-        'on',
-        'Send notifications on private messages.'
-    ),
+    'notify_on_highlights': ('on', 'Send notifications on highlights.'),
+    'notify_on_privmsgs': ('on', 'Send notifications on private messages.'),
     'notify_on_filtered_messages': (
         'off',
-        'Send notifications also on filtered (hidden) messages.'
+        'Send notifications also on filtered (hidden) messages.',
     ),
-    'notify_when_away': (
-        'on',
-        'Send also notifications when away.'
-    ),
-    'notify_for_current_buffer': (
-        'on',
-        'Send also notifications for the currently active buffer.'
-    ),
+    'notify_when_away': ('on', 'Send also notifications when away.'),
+    'notify_for_current_buffer': ('on', 'Send also notifications for the currently active buffer.'),
     'notify_on_all_messages_in_current_buffer': (
         'off',
-        'Send a notification on all messages in the currently active buffer.'
+        'Send a notification on all messages in the currently active buffer.',
     ),
     'notify_on_all_messages_in_buffers': (
         '',
         'A comma-separated list of buffers for which you want to receive '
-        'notifications on all messages that appear in them.'
+        'notifications on all messages that appear in them.',
     ),
     'notify_on_all_messages_in_buffers_that_match': (
         '',
         'A comma-separated list of regex patterns of buffers for which you '
-        'want to receive notifications on all messages that appear in them.'
+        'want to receive notifications on all messages that appear in them.',
     ),
     'notify_on_messages_that_match': (
         '',
         'A comma-separated list of regex patterns that you want to receive '
-        'notifications on when message matches.'
+        'notifications on when message matches.',
     ),
     'min_notification_delay': (
         '500',
         'A minimal delay between successive notifications from the same '
-        'buffer (in milliseconds; set to 0 to show all notifications).'
+        'buffer (in milliseconds; set to 0 to show all notifications).',
     ),
     'ignore_messages_tagged_with': (
-        ','.join([
-            'notify_none',    # Buffer with line is not added to hotlist
-            'irc_join',       # Joined IRC
-            'irc_quit',       # Quit IRC
-            'irc_part',       # Parted a channel
-            'irc_status',     # Status messages
-            'irc_nick_back',  # A nick is back on server
-            'irc_401',        # No such nick/channel
-            'irc_402',        # No such server
-        ]),
-        'A comma-separated list of message tags for which no notifications '
-        'should be shown.'
+        ','.join(
+            [
+                'notify_none',  # Buffer with line is not added to hotlist
+                'irc_join',  # Joined IRC
+                'irc_quit',  # Quit IRC
+                'irc_part',  # Parted a channel
+                'irc_status',  # Status messages
+                'irc_nick_back',  # A nick is back on server
+                'irc_401',  # No such nick/channel
+                'irc_402',  # No such server
+            ]
+        ),
+        'A comma-separated list of message tags for which no notifications should be shown.',
     ),
     'ignore_buffers': (
         '',
-        'A comma-separated list of buffers from which no notifications should '
-        'be shown.'
+        'A comma-separated list of buffers from which no notifications should be shown.',
     ),
     'ignore_buffers_starting_with': (
         '',
-        'A comma-separated list of buffer prefixes from which no '
-        'notifications should be shown.'
+        'A comma-separated list of buffer prefixes from which no notifications should be shown.',
     ),
     'ignore_nicks': (
         '-,--,-->',
-        'A comma-separated list of nicks from which no notifications should '
-        'be shown.'
+        'A comma-separated list of nicks from which no notifications should be shown.',
     ),
     'ignore_nicks_starting_with': (
         '',
-        'A comma-separated list of nick prefixes from which no '
-        'notifications should be shown.'
+        'A comma-separated list of nick prefixes from which no notifications should be shown.',
     ),
     'hide_messages_in_buffers_that_match': (
         '',
         'A comma-separated list of regex patterns for names of buffers from '
-        'which you want to receive notifications without messages.'
+        'which you want to receive notifications without messages.',
     ),
-    'nick_separator': (
-        ': ',
-        'A separator between a nick and a message.'
-    ),
-    'escape_html': (
-        'on',
-        "Escapes the '<', '>', and '&' characters in notification messages."
-    ),
-    'max_length': (
-        '72',
-        'Maximal length of a notification (0 means no limit).'
-    ),
-    'ellipsis': (
-        '[..]',
-        'Ellipsis to be used for notifications that are too long.'
-    ),
+    'nick_separator': (': ', 'A separator between a nick and a message.'),
+    'escape_html': ('on', "Escapes the '<', '>', and '&' characters in notification messages."),
+    'max_length': ('72', 'Maximal length of a notification (0 means no limit).'),
+    'ellipsis': ('[..]', 'Ellipsis to be used for notifications that are too long.'),
     'icon': (
         '/usr/share/icons/hicolor/32x32/apps/weechat.png',
-        'Path to an icon to be shown in notifications.'
+        'Path to an icon to be shown in notifications.',
     ),
-    'desktop_entry': (
-        'weechat',
-        'Name of the desktop entry for WeeChat.'
-    ),
+    'desktop_entry': ('weechat', 'Name of the desktop entry for WeeChat.'),
     'timeout': (
         '5000',
-        'Time after which the notification disappears (in milliseconds; '
-        'set to 0 to disable).'
+        'Time after which the notification disappears (in milliseconds; set to 0 to disable).',
     ),
     'transient': (
         'on',
-        'When a notification expires or is dismissed, remove it from the '
-        'notification bar.'
+        'When a notification expires or is dismissed, remove it from the notification bar.',
     ),
-    'urgency': (
-        'normal',
-        'Urgency (low, normal, critical).'
-    ),
+    'urgency': ('normal', 'Urgency (low, normal, critical).'),
     'replace_buffer_notifications': (
         'off',
         'Instead of generating more than one notification per buffer, '
-        'replace each buffer\'s previous one with the latest notification.'
+        "replace each buffer's previous one with the latest notification.",
     ),
     'auto_close_prior_buffer_notification': (
         'off',
         'When printing a message in a buffer, automatically close any prior '
-        'notification associated with that buffer.'
-    )
+        'notification associated with that buffer.',
+    ),
 }
 
 NOTIFICATION_ID_VAR = 'notify_send_notification_id'
@@ -202,8 +167,9 @@ NOTIFICATION_ID_VAR = 'notify_send_notification_id'
 class Notification(object):
     """A representation of a notification."""
 
-    def __init__(self, source, message, icon,
-                 desktop_entry, timeout, transient, urgency, replace_id):
+    def __init__(
+        self, source, message, icon, desktop_entry, timeout, transient, urgency, replace_id
+    ):
         self.source = source
         self.message = message
         self.icon = icon
@@ -236,10 +202,7 @@ def default_value_of(option):
 def add_default_value_to(description, default_value):
     """Adds the given default value to the given option description."""
     # All descriptions end with a period, so do not add another period.
-    return '{} Default: {}.'.format(
-        description,
-        default_value if default_value else '""'
-    )
+    return '{} Default: {}.'.format(description, default_value if default_value else '""')
 
 
 def nick_that_sent_message(tags, prefix):
@@ -271,8 +234,7 @@ def parse_tags(tags):
     return tags.split(',')
 
 
-def message_printed_callback(data, buffer, date, tags, is_displayed,
-                             is_highlight, prefix, message):
+def message_printed_callback(data, buffer, date, tags, is_displayed, is_highlight, prefix, message):
     """A callback when a message is printed."""
     is_displayed = int(is_displayed)
     is_highlight = int(is_highlight)
@@ -282,8 +244,7 @@ def message_printed_callback(data, buffer, date, tags, is_displayed,
     if notification_should_be_sent(buffer, tags, nick, is_displayed, is_highlight, message):
         notification = prepare_notification(buffer, nick, message)
         send_notification(buffer, notification)
-    elif (i_am_author_of_message(buffer, nick) and
-          auto_close_prior_notification_for_buffer(buffer)):
+    elif i_am_author_of_message(buffer, nick) and auto_close_prior_notification_for_buffer(buffer):
         close_notification(buffer)
 
     return weechat.WEECHAT_RC_OK
@@ -291,8 +252,9 @@ def message_printed_callback(data, buffer, date, tags, is_displayed,
 
 def notification_should_be_sent(buffer, tags, nick, is_displayed, is_highlight, message):
     """Should a notification be sent?"""
-    if notification_should_be_sent_disregarding_time(buffer, tags, nick,
-                                                     is_displayed, is_highlight, message):
+    if notification_should_be_sent_disregarding_time(
+        buffer, tags, nick, is_displayed, is_highlight, message
+    ):
         # The following function should be called only when the notification
         # should be sent (it updates the last notification time).
         if not is_below_min_notification_delay(buffer):
@@ -300,8 +262,9 @@ def notification_should_be_sent(buffer, tags, nick, is_displayed, is_highlight, 
     return False
 
 
-def notification_should_be_sent_disregarding_time(buffer, tags, nick,
-                                                  is_displayed, is_highlight, message):
+def notification_should_be_sent_disregarding_time(
+    buffer, tags, nick, is_displayed, is_highlight, message
+):
     """Should a notification be sent when not considering time?"""
     if not nick:
         # A nick is required to form a correct notification source/message.
@@ -357,10 +320,7 @@ def is_below_min_notification_delay(buffer):
     # We store the time of the last notification in a buffer-local variable to
     # make it persistent over the lifetime of this script.
     LAST_NOTIFICATION_TIME_VAR = 'notify_send_last_notification_time'
-    last_notification_time = buffer_get_float(
-        buffer,
-        'localvar_' + LAST_NOTIFICATION_TIME_VAR
-    )
+    last_notification_time = buffer_get_float(buffer, 'localvar_' + LAST_NOTIFICATION_TIME_VAR)
 
     min_notification_delay = weechat.config_get_plugin('min_notification_delay')
     # min_notification_delay is in milliseconds (str). To compare it with
@@ -371,14 +331,12 @@ def is_below_min_notification_delay(buffer):
     current_time = time.time()
 
     # We have to update the last notification time before returning the result.
-    buffer_set_float(
-        buffer,
-        'localvar_set_' + LAST_NOTIFICATION_TIME_VAR,
-        current_time
-    )
+    buffer_set_float(buffer, 'localvar_set_' + LAST_NOTIFICATION_TIME_VAR, current_time)
 
-    return (min_notification_delay > 0 and
-            current_time - last_notification_time < min_notification_delay)
+    return (
+        min_notification_delay > 0
+        and current_time - last_notification_time < min_notification_delay
+    )
 
 
 def buffer_get_float(buffer, property):
@@ -583,8 +541,7 @@ def buffer_patterns_to_notify_on_all_messages():
 
 
 def notify_on_all_messages_in_buffer(buffer):
-    """Does the user want to be notified for all messages in the given buffer?
-    """
+    """Does the user want to be notified for all messages in the given buffer?"""
     buffer_names = names_for_buffer(buffer)
 
     # Option notify_on_all_messages_in_buffers:
@@ -638,8 +595,9 @@ def prepare_notification(buffer, nick, message):
     if is_private_message(buffer):
         source = nick
     else:
-        source = (weechat.buffer_get_string(buffer, 'short_name') or
-                  weechat.buffer_get_string(buffer, 'name'))
+        source = weechat.buffer_get_string(buffer, 'short_name') or weechat.buffer_get_string(
+            buffer, 'name'
+        )
         message = nick + nick_separator() + message
 
     if hide_message_in_buffer(buffer):
@@ -667,8 +625,9 @@ def prepare_notification(buffer, nick, message):
         # Specify '0' to generate a new notification.
         replace_id = '0'
 
-    return Notification(source, message, icon,
-                        desktop_entry, timeout, transient, urgency, replace_id)
+    return Notification(
+        source, message, icon, desktop_entry, timeout, transient, urgency, replace_id
+    )
 
 
 def should_notifications_be_transient():
@@ -696,7 +655,7 @@ def shorten_message(message, max_length, ellipsis):
         # We cannot include any part of the message.
         return ellipsis[:max_length]
 
-    return message[:max_length - len(ellipsis)] + ellipsis
+    return message[: max_length - len(ellipsis)] + ellipsis
 
 
 def escape_html(message):
@@ -743,13 +702,13 @@ def send_notification(buffer, notification):
         # notify-send fails with "No summary specified." when no source is
         # specified, so ensure that there is always a non-empty source.
         notification.source or '-',
-        notification.message
+        notification.message,
     ]
 
     try:
-        output = subprocess.check_output(notify_cmd,
-                                         stderr=subprocess.STDOUT,
-                                         universal_newlines=True)
+        output = subprocess.check_output(
+            notify_cmd, stderr=subprocess.STDOUT, universal_newlines=True
+        )
 
         notification_id = output.strip('\n')
         try:
@@ -800,7 +759,7 @@ if __name__ == '__main__':
         SCRIPT_LICENSE,
         SCRIPT_DESC,
         SCRIPT_SHUTDOWN_FUNC,
-        SCRIPT_CHARSET
+        SCRIPT_CHARSET,
     )
 
     # Initialization.

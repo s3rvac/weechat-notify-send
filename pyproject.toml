@@ -1,0 +1,100 @@
+[project]
+name = "weechat-notify-send"
+dynamic = ["version"]
+description = "A WeeChat script that sends highlight and message notifications through notify-send."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Petr Zemek", email = "s3rvac@petrzemek.net" },
+]
+requires-python = ">=3.11"
+keywords = ["weechat", "notify-send", "libnotify", "notifications", "irc"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+    "Topic :: Communications :: Chat :: Internet Relay Chat",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/s3rvac/weechat-notify-send"
+Changelog = "https://github.com/s3rvac/weechat-notify-send/blob/master/CHANGELOG.md"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "poethepoet>=0.30",
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.8",
+]
+
+[tool.hatch.version]
+# Take the version from `SCRIPT_VERSION` in the script.
+path = "notify_send.py"
+pattern = "^SCRIPT_VERSION = '(?P<version>[^']+)'"
+
+[tool.hatch.build.targets.wheel]
+# The project is not meant to be distributed as a package (the script is put
+# into WeeChat's script directory), so the wheel that `uv sync` installs into
+# the virtual environment is intentionally empty.
+bypass-selection = true
+
+[tool.pytest.ini_options]
+testpaths = ["notify_send_tests.py"]
+python_files = ["notify_send_tests.py"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# The tests have to mock the `weechat` module before importing the script.
+"notify_send_tests.py" = ["E402"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.poe.tasks.lint]
+help = "Check code style with ruff"
+cmd = "ruff check notify_send.py notify_send_tests.py"
+
+[tool.poe.tasks.format]
+help = "Format code with ruff"
+cmd = "ruff format notify_send.py notify_send_tests.py"
+
+[tool.poe.tasks.format-check]
+help = "Check that code is formatted with ruff"
+cmd = "ruff format --check --diff notify_send.py notify_send_tests.py"
+
+[tool.poe.tasks.tests]
+help = "Run tests"
+cmd = "pytest"
+
+[tool.poe.tasks.tests-coverage]
+help = "Run tests and obtain test coverage"
+cmd = "pytest --cov=notify_send --cov-report=term --cov-report=html:coverage/html"
+
+[tool.poe.tasks.clean]
+help = "Remove all generated files"
+shell = """
+find . -path ./.venv -prune -o -name '__pycache__' -exec rm -rf {} +
+find . -path ./.venv -prune -o -name '*.py[co]' -exec rm -f {} +
+rm -rf .coverage coverage .pytest_cache .ruff_cache
+"""

@@ -10,18 +10,19 @@ jobs:
         python-version: ["3.11", "3.15", "pypy-3.11"]
     steps:
       - uses: actions/checkout@v7
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v7
+      - name: Set up uv and Python ${{ matrix.python-version }}
+        uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ matrix.python-version }}
+          enable-cache: true
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install flake8 coverage pytest pytest-cov
+        run: uv sync --locked
       - name: Run tests
-        run: pytest --cov=notify_send notify_send_tests.py
+        run: uv run --no-sync poe tests-coverage
       - name: Run linting checks
-        run: flake8 --ignore=E402,W504 --max-line-length=100 notify_send.py notify_send_tests.py
+        run: uv run --no-sync poe lint
+      - name: Check code formatting
+        run: uv run --no-sync poe format-check
       - name: Report coveralls status
         if: matrix.os == 'ubuntu-24.04' && matrix.python-version == '3.15'
         uses: AndreMiras/coveralls-python-action@develop

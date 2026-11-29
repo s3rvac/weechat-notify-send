@@ -58,11 +58,19 @@ from notify_send import close_notification
 from notify_send import shorten_message
 
 
-def new_notification(source='source', message='message', icon='icon.png',
-                     desktop_entry='weechat', timeout=5000, transient=True,
-                     urgency='normal', replace_id='0'):
-    return Notification(source, message, icon,
-                        desktop_entry, timeout, transient, urgency, replace_id)
+def new_notification(
+    source='source',
+    message='message',
+    icon='icon.png',
+    desktop_entry='weechat',
+    timeout=5000,
+    transient=True,
+    urgency='normal',
+    replace_id='0',
+):
+    return Notification(
+        source, message, icon, desktop_entry, timeout, transient, urgency, replace_id
+    )
 
 
 def set_config_option(option, value):
@@ -231,11 +239,20 @@ class MessagePrintedCallbackTests(TestsBase):
         self.close_notification = patcher.start()
         self.addCleanup(patcher.stop)
 
-    def message_printed_callback(self, data=None, buffer='buffer', date=None,
-                                 tags='', is_displayed='1', is_highlight='0',
-                                 prefix='prefix', message='message'):
-        return message_printed_callback(data, buffer, date, tags, is_displayed,
-                                        is_highlight, prefix, message)
+    def message_printed_callback(
+        self,
+        data=None,
+        buffer='buffer',
+        date=None,
+        tags='',
+        is_displayed='1',
+        is_highlight='0',
+        prefix='prefix',
+        message='message',
+    ):
+        return message_printed_callback(
+            data, buffer, date, tags, is_displayed, is_highlight, prefix, message
+        )
 
     def test_sends_notification_when_it_should_be_sent(self):
         self.notification_should_be_sent.return_value = True
@@ -295,20 +312,23 @@ class MessagePrintedCallbackTests(TestsBase):
 class NotificationShouldBeSentTests(TestsBase):
     """Tests for notification_should_be_sent()."""
 
-    def notification_should_be_sent(self, buffer='buffer', tags=(), nick='nick',
-                                    is_displayed=True, is_highlight=False, message=''):
-        return notification_should_be_sent(buffer, tags, nick,
-                                           is_displayed, is_highlight, message)
+    def notification_should_be_sent(
+        self,
+        buffer='buffer',
+        tags=(),
+        nick='nick',
+        is_displayed=True,
+        is_highlight=False,
+        message='',
+    ):
+        return notification_should_be_sent(buffer, tags, nick, is_displayed, is_highlight, message)
 
     def test_returns_false_for_message_from_self(self):
         BUFFER = 'buffer'
         NICK = 'nick'
         set_buffer_string(BUFFER, 'localvar_nick', NICK)
 
-        should_be_sent = self.notification_should_be_sent(
-            buffer=BUFFER,
-            nick=NICK
-        )
+        should_be_sent = self.notification_should_be_sent(buffer=BUFFER, nick=NICK)
 
         self.assertFalse(should_be_sent)
 
@@ -317,7 +337,7 @@ class NotificationShouldBeSentTests(TestsBase):
 
         should_be_sent = self.notification_should_be_sent(
             is_highlight=True,
-            is_displayed=False  # WeeChat marks filtered messages as not displayed.
+            is_displayed=False,  # WeeChat marks filtered messages as not displayed.
         )
 
         self.assertFalse(should_be_sent)
@@ -327,7 +347,7 @@ class NotificationShouldBeSentTests(TestsBase):
 
         should_be_sent = self.notification_should_be_sent(
             is_highlight=True,
-            is_displayed=False  # WeeChat marks filtered messages as not displayed.
+            is_displayed=False,  # WeeChat marks filtered messages as not displayed.
         )
 
         self.assertTrue(should_be_sent)
@@ -413,10 +433,7 @@ class NotificationShouldBeSentTests(TestsBase):
         set_buffer_string(BUFFER, 'localvar_type', 'private')
         set_config_option('ignore_messages_tagged_with', 'tag1,tag2')
 
-        should_be_sent = self.notification_should_be_sent(
-            buffer=BUFFER,
-            tags=['tag2', 'tag3']
-        )
+        should_be_sent = self.notification_should_be_sent(buffer=BUFFER, tags=['tag2', 'tag3'])
 
         self.assertFalse(should_be_sent)
 
@@ -434,19 +451,13 @@ class NotificationShouldBeSentTests(TestsBase):
         set_buffer_string(BUFFER, 'localvar_type', 'private')
         set_config_option('ignore_nicks', 'nick')
 
-        should_be_sent = self.notification_should_be_sent(
-            nick='nick'
-        )
+        should_be_sent = self.notification_should_be_sent(nick='nick')
 
         self.assertFalse(should_be_sent)
 
     def test_returns_false_when_is_below_min_notification_delay(self):
         BUFFER = 'buffer'
-        set_buffer_string(
-            BUFFER,
-            'localvar_notify_send_last_notification_time',
-            '0.7'
-        )
+        set_buffer_string(BUFFER, 'localvar_notify_send_last_notification_time', '0.7')
         set_config_option('min_notification_delay', 500)
         self.time.return_value = 1.0
 
@@ -475,18 +486,14 @@ class NotificationShouldBeSentTests(TestsBase):
     def test_returns_true_on_highlight_when_notify_on_highlights_is_on(self):
         set_config_option('notify_on_highlights', 'on')
 
-        should_be_sent = self.notification_should_be_sent(
-            is_highlight=True
-        )
+        should_be_sent = self.notification_should_be_sent(is_highlight=True)
 
         self.assertTrue(should_be_sent)
 
     def test_returns_false_on_highlight_when_notify_on_highlights_is_off(self):
         set_config_option('notify_on_highlights', 'off')
 
-        should_be_sent = self.notification_should_be_sent(
-            is_highlight=True
-        )
+        should_be_sent = self.notification_should_be_sent(is_highlight=True)
 
         self.assertFalse(should_be_sent)
 
@@ -496,11 +503,7 @@ class IsBelowMinNotificationDelayTests(TestsBase):
 
     def test_returns_false_when_min_notification_delay_is_zero(self):
         BUFFER = 'buffer'
-        set_buffer_string(
-            BUFFER,
-            'localvar_notify_send_last_notification_time',
-            '1.0'
-        )
+        set_buffer_string(BUFFER, 'localvar_notify_send_last_notification_time', '1.0')
         self.time.return_value = 1.0
         set_config_option('min_notification_delay', 0)
 
@@ -508,11 +511,7 @@ class IsBelowMinNotificationDelayTests(TestsBase):
 
     def test_returns_false_when_last_time_is_not_below_min_notification_delay(self):
         BUFFER = 'buffer'
-        set_buffer_string(
-            BUFFER,
-            'localvar_notify_send_last_notification_time',
-            '0.4'
-        )
+        set_buffer_string(BUFFER, 'localvar_notify_send_last_notification_time', '0.4')
         self.time.return_value = 1.0
         set_config_option('min_notification_delay', 500)
 
@@ -520,11 +519,7 @@ class IsBelowMinNotificationDelayTests(TestsBase):
 
     def test_returns_true_when_last_time_is_below_min_notification_delay(self):
         BUFFER = 'buffer'
-        set_buffer_string(
-            BUFFER,
-            'localvar_notify_send_last_notification_time',
-            '1.4'
-        )
+        set_buffer_string(BUFFER, 'localvar_notify_send_last_notification_time', '1.4')
         self.time.return_value = 1.0
         set_config_option('min_notification_delay', 500)
 
@@ -538,9 +533,7 @@ class IsBelowMinNotificationDelayTests(TestsBase):
         is_below_min_notification_delay(BUFFER)
 
         weechat.buffer_set.assert_called_once_with(
-            BUFFER,
-            'localvar_set_notify_send_last_notification_time',
-            str(CURRENT_TIME)
+            BUFFER, 'localvar_set_notify_send_last_notification_time', str(CURRENT_TIME)
         )
 
 
@@ -552,10 +545,7 @@ class NamesForBufferTests(TestsBase):
         set_buffer_string(BUFFER, 'name', 'network.#buffer')
         set_buffer_string(BUFFER, 'short_name', '#buffer')
 
-        self.assertEqual(
-            names_for_buffer(BUFFER),
-            ['network.#buffer', '#buffer']
-        )
+        self.assertEqual(names_for_buffer(BUFFER), ['network.#buffer', '#buffer'])
 
     def test_includes_short_name_with_hash_when_short_name_starts_with_gt(self):
         # This may happen with the wee_slack script, see the comment in
@@ -564,10 +554,7 @@ class NamesForBufferTests(TestsBase):
         set_buffer_string(BUFFER, 'name', 'network.#buffer')
         set_buffer_string(BUFFER, 'short_name', '>buffer')
 
-        self.assertEqual(
-            names_for_buffer(BUFFER),
-            ['network.#buffer', '>buffer', '#buffer']
-        )
+        self.assertEqual(names_for_buffer(BUFFER), ['network.#buffer', '>buffer', '#buffer'])
 
     def test_returns_empty_list_when_buffer_has_no_name(self):
         BUFFER = 'buffer'
@@ -583,23 +570,17 @@ class IgnoreNotificationsFromMessagesTaggedWith(TestsBase):
     def test_returns_false_when_no_tags_are_ignored(self):
         set_config_option('ignore_messages_tagged_with', '')
 
-        self.assertFalse(
-            ignore_notifications_from_messages_tagged_with(['tag1', 'tag2'])
-        )
+        self.assertFalse(ignore_notifications_from_messages_tagged_with(['tag1', 'tag2']))
 
     def test_returns_false_when_no_tag_is_between_ignored(self):
         set_config_option('ignore_messages_tagged_with', 'tagA,tagB')
 
-        self.assertFalse(
-            ignore_notifications_from_messages_tagged_with(['tag1', 'tag2'])
-        )
+        self.assertFalse(ignore_notifications_from_messages_tagged_with(['tag1', 'tag2']))
 
     def test_returns_true_when_tag_is_between_ignored(self):
         set_config_option('ignore_messages_tagged_with', 'tag3,tag4,tag5')
 
-        self.assertTrue(
-            ignore_notifications_from_messages_tagged_with(['tag0', 'tag2', 'tag3'])
-        )
+        self.assertTrue(ignore_notifications_from_messages_tagged_with(['tag0', 'tag2', 'tag3']))
 
 
 class IgnoreNotificationsFromBufferTests(TestsBase):
@@ -868,27 +849,22 @@ class EscapeHtmlTests(TestsBase):
     """Tests for escape_html()."""
 
     def test_properly_escapes_needed_html_characters(self):
-        self.assertEqual(
-            escape_html('< > &'),
-            '&lt; &gt; &amp;'
-        )
+        self.assertEqual(escape_html('< > &'), '&lt; &gt; &amp;')
 
 
 class EscapeSlashesTests(TestsBase):
     """Tests for escape_slashes()."""
 
     def test_properly_escapes_slashes(self):
-        self.assertEqual(
-            escape_slashes(r'a\tb\nc'),
-            r'a\\tb\\nc'
-        )
+        self.assertEqual(escape_slashes(r'a\tb\nc'), r'a\\tb\\nc')
 
 
 class PrepareNotificationTests(TestsBase):
     """Tests for prepare_notification()."""
 
-    def prepare_notification(self, buffer='buffer', nick='nick', message='message',
-                             is_private_message=True):
+    def prepare_notification(
+        self, buffer='buffer', nick='nick', message='message', is_private_message=True
+    ):
         if is_private_message:
             set_buffer_string(buffer, 'localvar_type', 'private')
         return prepare_notification(buffer, nick, message)
@@ -898,9 +874,7 @@ class PrepareNotificationTests(TestsBase):
         MESSAGE = 'message'
 
         notification = self.prepare_notification(
-            nick=NICK,
-            message=MESSAGE,
-            is_private_message=True
+            nick=NICK, message=MESSAGE, is_private_message=True
         )
 
         self.assertEqual(notification.source, NICK)
@@ -912,10 +886,7 @@ class PrepareNotificationTests(TestsBase):
         set_config_option('nick_separator', ': ')
 
         notification = self.prepare_notification(
-            buffer=BUFFER,
-            nick='nick',
-            message='message',
-            is_private_message=False
+            buffer=BUFFER, nick='nick', message='message', is_private_message=False
         )
 
         self.assertEqual(notification.source, '#buffer')
@@ -1071,10 +1042,7 @@ class NickSeparatorTests(TestsBase):
     def test_returns_default_value_when_config_value_is_not_set(self):
         set_config_option('nick_separator', '')
 
-        self.assertEqual(
-            nick_separator(),
-            default_value_of('nick_separator')
-        )
+        self.assertEqual(nick_separator(), default_value_of('nick_separator'))
 
 
 class ShortenMessageTests(TestsBase):
@@ -1082,43 +1050,27 @@ class ShortenMessageTests(TestsBase):
 
     def test_returns_complete_message_when_max_length_is_zero(self):
         message = 'abcde'
-        self.assertEqual(
-            shorten_message(message, max_length=0, ellipsis='[..]'),
-            message
-        )
+        self.assertEqual(shorten_message(message, max_length=0, ellipsis='[..]'), message)
 
     def test_returns_complete_message_if_its_length_is_max_length(self):
         message = 'abcde'
         self.assertEqual(
-            shorten_message(message, max_length=len(message), ellipsis='[..]'),
-            message
+            shorten_message(message, max_length=len(message), ellipsis='[..]'), message
         )
 
     def test_returns_just_ellipsis_when_max_length_is_length_of_ellipsis(self):
         message = 'abcde'
         ellipsis = '[..]'
-        self.assertEqual(
-            shorten_message(message, len(ellipsis), ellipsis),
-            ellipsis
-        )
+        self.assertEqual(shorten_message(message, len(ellipsis), ellipsis), ellipsis)
 
     def test_returns_shorter_message_when_it_is_longer_than_max_length(self):
-        self.assertEqual(
-            shorten_message('abcdef', max_length=5, ellipsis='[..]'),
-            'a[..]'
-        )
+        self.assertEqual(shorten_message('abcdef', max_length=5, ellipsis='[..]'), 'a[..]')
 
     def test_returns_part_of_ellipsis_when_ellipsis_is_too_long(self):
-        self.assertEqual(
-            shorten_message('abcdef', max_length=3, ellipsis='[..]'),
-            '[..'
-        )
+        self.assertEqual(shorten_message('abcdef', max_length=3, ellipsis='[..]'), '[..')
 
     def test_does_not_split_message_inside_multibyte_character(self):
-        self.assertEqual(
-            shorten_message('čččč', max_length=3, ellipsis='.'),
-            'čč.'
-        )
+        self.assertEqual(shorten_message('čččč', max_length=3, ellipsis='.'), 'čč.')
 
 
 class SendNotificationTests(TestsBase):
@@ -1147,7 +1099,7 @@ class SendNotificationTests(TestsBase):
             timeout=5000,
             transient=True,
             urgency='normal',
-            replace_id='666'
+            replace_id='666',
         )
 
         send_notification(BUFFER, notification)
@@ -1156,20 +1108,28 @@ class SendNotificationTests(TestsBase):
             [
                 'notify-send',
                 '--print-id',
-                '--app-name', 'weechat',
-                '--icon', 'icon.png',
-                '--hint', 'string:desktop-entry:weechat',
-                '--expire-time', '5000',
-                '--hint', 'int:transient:1',
-                '--urgency', 'normal',
-                '--replace-id', '666',
-                '--category', 'im.received',
+                '--app-name',
+                'weechat',
+                '--icon',
+                'icon.png',
+                '--hint',
+                'string:desktop-entry:weechat',
+                '--expire-time',
+                '5000',
+                '--hint',
+                'int:transient:1',
+                '--urgency',
+                'normal',
+                '--replace-id',
+                '666',
+                '--category',
+                'im.received',
                 '--',
                 'source',
-                'message'
+                'message',
             ],
             stderr=self.subprocess.STDOUT,
-            universal_newlines=True
+            universal_newlines=True,
         )
 
     def test_source_is_set_to_hyphen_when_source_is_empty(self):
@@ -1237,16 +1197,11 @@ class SendNotificationTests(TestsBase):
 
     def test_prints_error_message_when_notification_sending_fails(self):
         BUFFER = 'buffer'
-        self.subprocess.check_output.side_effect = OSError(
-            'No such file or directory: notify-send'
-        )
+        self.subprocess.check_output.side_effect = OSError('No such file or directory: notify-send')
 
         send_notification(BUFFER, new_notification())
 
-        self.assertIn(
-            'OSError: No such file or directory',
-            self.print_mock.call_args[0][0]
-        )
+        self.assertIn('OSError: No such file or directory', self.print_mock.call_args[0][0])
 
     def test_notification_id_is_saved_when_replace_id_differs(self):
         BUFFER = 'buffer'
@@ -1256,9 +1211,7 @@ class SendNotificationTests(TestsBase):
         send_notification(BUFFER, notification)
 
         weechat.buffer_set.assert_called_once_with(
-            BUFFER,
-            'localvar_set_notify_send_notification_id',
-            '4321'
+            BUFFER, 'localvar_set_notify_send_notification_id', '4321'
         )
 
     def test_notification_id_is_not_saved_when_replace_id_matches(self):
@@ -1278,9 +1231,7 @@ class SendNotificationTests(TestsBase):
         send_notification(BUFFER, notification)
 
         weechat.buffer_set.assert_called_once_with(
-            BUFFER,
-            'localvar_set_notify_send_notification_id',
-            '0'
+            BUFFER, 'localvar_set_notify_send_notification_id', '0'
         )
 
 
@@ -1310,17 +1261,22 @@ class CloseNotificationTests(TestsBase):
             [
                 'notify-send',
                 '--print-id',
-                '--app-name', 'weechat',
-                '--expire-time', '5',
-                '--hint', 'int:transient:1',
-                '--replace-id', '5678',
-                '--category', 'im.received',
+                '--app-name',
+                'weechat',
+                '--expire-time',
+                '5',
+                '--hint',
+                'int:transient:1',
+                '--replace-id',
+                '5678',
+                '--category',
+                'im.received',
                 '--',
                 ' ',
-                ''
+                '',
             ],
             stderr=self.subprocess.STDOUT,
-            universal_newlines=True
+            universal_newlines=True,
         )
 
     def test_does_not_close_notification_when_notification_id_is_zero(self):
@@ -1341,13 +1297,10 @@ class CloseNotificationTests(TestsBase):
     def test_prints_error_message_when_closing_notification_fails(self):
         BUFFER = 'buffer'
         set_buffer_string(BUFFER, 'localvar_notify_send_notification_id', '5678')
-        self.subprocess.check_output.side_effect = OSError(
-            'No such file or directory: notify-send'
-        )
+        self.subprocess.check_output.side_effect = OSError('No such file or directory: notify-send')
 
         close_notification(BUFFER)
 
         self.assertIn(
-            'OSError: No such file or directory: notify-send',
-            self.print_mock.call_args[0][0]
+            'OSError: No such file or directory: notify-send', self.print_mock.call_args[0][0]
         )

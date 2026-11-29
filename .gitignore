@@ -2,5 +2,11 @@
 __pycache__
 *.py[co]
 
-# Code coverage
+# Unit tests, linting, and coverage reports
 /.coverage
+/coverage
+/.pytest_cache
+/.ruff_cache
+
+# Virtual environments
+/.venv

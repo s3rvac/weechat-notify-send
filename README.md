@@ -109,6 +109,36 @@ plugins.var.python.notify_send.XXX YYY` or by using the
   automatically close any prior notification associated with that buffer.
   Default: `off`.
 
+## Development
+
+The project uses [uv](https://docs.astral.sh/uv/) for managing dependencies and
+[Poe the Poet](https://poethepoet.natn.io/) as a task runner. To set up a
+development environment, run
+```
+uv sync
+```
+To run tests, run
+```
+uv run poe tests
+```
+To run tests and obtain test coverage, run
+```
+uv run poe tests-coverage
+```
+To perform linting checks via [ruff](https://docs.astral.sh/ruff/), run
+```
+uv run poe lint
+```
+To format the code via [ruff](https://docs.astral.sh/ruff/), run
+```
+uv run poe format
+```
+To remove all generated files, run
+```
+uv run poe clean
+```
+To list all available tasks, run `uv run poe`.
+
 ## License
 
 Copyright (c) 2015 Petr Zemek (s3rvac@gmail.com) and contributors.
