@@ -1,11 +1,8 @@
-Changelog
-=========
+# Changelog
 
-dev
----
+## dev
 
-0.11 (2026-04-08)
------------------
+## 0.11 (2026-04-08)
 
 * Added a new option: `auto_close_prior_buffer_notification`
   ([#33](https://github.com/s3rvac/weechat-notify-send/pull/33)). When set to
@@ -17,16 +14,14 @@ dev
 * Dropped official support for Python 2.7, 3.8, and 3.9 as [they are
   EOL](https://endoflife.date/python).
 
-0.10 (2023-09-10)
------------------
+## 0.10 (2023-09-10)
 
 * `notify-send` is now called with `--category im.received`
   ([#27](https://github.com/s3rvac/weechat-notify-send/issues/27)).
 * Dropped official support for Python 3.5, 3.6, and 3.7 as [they are
   EOL](https://endoflife.date/python).
 
-0.9 (2020-03-15)
-----------------
+## 0.9 (2020-03-15)
 
 * Added a new option: `notify_on_all_messages_in_current_buffer`. When set to
   `on`, you will receive a notification on all messages in the currently
@@ -48,8 +43,7 @@ dev
   EOL](https://www.python.org/downloads/release/python-3410/)). When using
   Python 3, at least Python 3.5 is required.
 
-0.8 (2018-10-07)
-----------------
+## 0.8 (2018-10-07)
 
 * Added a new option: `notify_on_all_messages_in_buffers_that_match`. It is a
   comma-separated list of regex patterns of buffers for which you want to
@@ -73,8 +67,7 @@ dev
   EOL](https://devguide.python.org/#branchstatus)). When using Python 3,
   at least Python 3.4 is required.
 
-0.7 (2016-11-27)
-----------------
+## 0.7 (2016-11-27)
 
 * Notifications are transient by default. That is, when a notification expires
   or is dismissed, it is removed from the notification bar. To disable this
@@ -103,8 +96,7 @@ dev
   might have happen that a message was split inside of a multibyte character.
   This created an invalid message and caused `notify-send` to fail.
 
-0.6 (2016-09-27)
-----------------
+## 0.6 (2016-09-27)
 
 * All messages are now intercepted, not only those tagged with `irc_privmsg`.
   This should make the script working also for networks other than IRC (e.g.
@@ -133,8 +125,7 @@ dev
   authorship of the message (do not show notifications for messages from self).
 * Fixed sending of notifications whose source or message starts with `--`.
 
-0.5 (2016-05-27)
-----------------
+## 0.5 (2016-05-27)
 
 * Added a new option: `ignore_buffers`. It is a comma-separated list of buffers
   from which no notifications should be shown.
@@ -143,8 +134,7 @@ dev
 * Show default values of options in their descriptions (e.g. when viewed via
   `iset.pl`).
 
-0.4 (2016-04-23)
-----------------
+## 0.4 (2016-04-23)
 
 * Added a new option: `min_notification_delay`. It represents a minimal delay
   between successive notifications from the same buffer. It is used to protect
@@ -157,33 +147,28 @@ dev
   notifications on private messages. By default, notifications on private
   messages are enabled.
 
-0.3.4 (2015-12-22)
-------------------
+## 0.3.4 (2015-12-22)
 
 * Fixed occasional messing of the WeeChat screen when assertion messages are
   emitted by notify-send.
 
-0.3.3 (2015-10-02)
-------------------
+## 0.3.3 (2015-10-02)
 
 * Fixed interpretation of messages containing backslashes by escaping
   them.
 
-0.3.2 (2015-07-29)
-------------------
+## 0.3.2 (2015-07-29)
 
 * Fixed the obtaining of a nick from WeeChat. Previously, the nick might have
   been prefixed with a mode, e.g `@` when the user was an op. Modes are now
   removed and not shown in the notifications.
 
-0.3.1 (2015-07-27)
-------------------
+## 0.3.1 (2015-07-27)
 
 * Fixed sending of notifications when `ignore_nicks_starting_with` is empty
   (the script erroneously ignored all notifications).
 
-0.3 (2015-07-25)
-----------------
+## 0.3 (2015-07-25)
 
 * Added a new option: `ignore_nicks_starting_with`. It is a comma-separated
   list of nick prefixes from which no notifications should be shown.
@@ -194,8 +179,7 @@ dev
 * Added a new option: `notify_when_away`. It allows to disable sending of
   notifications when away.
 
-0.2 (2015-07-05)
-----------------
+## 0.2 (2015-07-05)
 
 * Added a new option: `notify_for_current_buffer`. It allows to disable sending
   of notifications for the currently active buffer.
@@ -205,7 +189,6 @@ dev
   characters in notification messages.
 * Fix notifications which do not have a timeout, icon, or urgency set.
 
-0.1 (2015-06-21)
-----------------
+## 0.1 (2015-06-21)
 
 Initial release.

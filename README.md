@@ -1,5 +1,4 @@
-weechat-notify-send
-===================
+# weechat-notify-send
 
 [![Build Status](https://github.com/s3rvac/weechat-notify-send/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/s3rvac/weechat-notify-send/actions/workflows/tests.yml?query=branch%3Amaster)
 [![Coverage Status](https://coveralls.io/repos/github/s3rvac/weechat-notify-send/badge.svg?branch=master)](https://coveralls.io/github/s3rvac/weechat-notify-send?branch=master)
@@ -15,8 +14,7 @@ the `notify-send` application.
 Note that the exact appearance depends on the configuration of your
 notification system as well as on the used icon.
 
-Requirements
-------------
+## Requirements
 
 * Python >= 3.10 (either CPython or PyPy)
     * Note: The script might work even in older Python 3 releases, but this is
@@ -26,8 +24,7 @@ Requirements
     * Ubuntu: [libnotify-bin](https://packages.ubuntu.com/focal/libnotify-bin)
     * Arch Linux: [extra/libnotify](https://www.archlinux.org/packages/extra/x86_64/libnotify/)
 
-Installation
-------------
+## Installation
 
 * Put the
   [`notify_send.py`](https://raw.githubusercontent.com/s3rvac/weechat-notify-send/master/notify_send.py)
@@ -40,8 +37,7 @@ Installation
     $ ln -s ../notify_send.py
     ```
 
-Options
--------
+## Options
 
 The script allows you to set the following options, either by running `/set
 plugins.var.python.notify_send.XXX YYY` or by using the
@@ -113,8 +109,7 @@ plugins.var.python.notify_send.XXX YYY` or by using the
   automatically close any prior notification associated with that buffer.
   Default: `off`.
 
-License
--------
+## License
 
 Copyright (c) 2015 Petr Zemek (s3rvac@gmail.com) and contributors.
 
