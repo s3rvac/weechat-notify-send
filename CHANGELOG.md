@@ -4,11 +4,11 @@
 
 * Dropped official support for Python 3.10 as [it is
   EOL](https://endoflife.date/python).
-* (Internal) Switched from `pip` and `Makefile` to [uv](https://docs.astral.sh/uv/) and
-  `pyproject.toml`. Development tasks are now run via [Poe the
-  Poet](https://poethepoet.natn.io/) (e.g. `uv run poe tests`) and linting is
-  done via [ruff](https://docs.astral.sh/ruff/) instead of
-  [flake8](https://flake8.pycqa.org/). Added a `format` task (`uv run poe
+* (Internal) Switched from `pip` and `Makefile` to
+  [uv](https://docs.astral.sh/uv/) and `pyproject.toml`. Development tasks are
+  now run via [Poe the Poet](https://poethepoet.natn.io/) (e.g. `uv run poe
+  tests`) and linting is done via [ruff](https://docs.astral.sh/ruff/) instead
+  of [flake8](https://flake8.pycqa.org/). Added a `format` task (`uv run poe
   format`) that formats the code via [ruff](https://docs.astral.sh/ruff/).
 
 ## 0.11 (2026-04-08)
