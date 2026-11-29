@@ -2,6 +2,9 @@
 
 ## dev
 
+* Dropped official support for Python 3.10 as [it is
+  EOL](https://endoflife.date/python).
+
 ## 0.11 (2026-04-08)
 
 * Added a new option: `auto_close_prior_buffer_notification`
